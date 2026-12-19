@@ -1,223 +1,880 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blake James · AI UGC Creative Portfolio</title>
-<style>
-@font-face { font-family: "Inter"; src: url("./assets/fonts/Inter.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Space Grotesk"; src: url("./assets/fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background: #0B0D10; color: #F4F4F0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.5; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(1000px 600px at 85% -5%, rgba(74,222,128,.10), transparent 60%), radial-gradient(800px 600px at -10% 60%, rgba(248,113,113,.05), transparent 60%); }
-h1,h2,h3,h4 { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
-a { color: inherit; text-decoration: none; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
-nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(11,13,16,.78); border-bottom: 1px solid rgba(255,255,255,.07); }
-nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-.brand { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk"; font-weight: 600; font-size: 18px; }
-.mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #4ADE80, #84CC16); color: #0B0D10; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
-.links { display: flex; gap: 26px; font-size: 15px; color: #9CA3AF; }
-.links a:hover { color: #F4F4F0; }
-.btn { display: inline-flex; align-items: center; gap: 8px; background: #4ADE80; color: #0B0D10; font-weight: 600; border-radius: 999px; padding: 10px 20px; font-size: 15px; }
-.btn.ghost { background: transparent; color: #F4F4F0; border: 1px solid rgba(255,255,255,.18); }
-.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: 84px 0 70px; }
-.kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #4ADE80; font-weight: 600; }
-.kicker::before { content: ""; width: 30px; height: 2px; background: #4ADE80; }
-.hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: .98; margin: 22px 0 24px; letter-spacing: -0.035em; }
-.hero h1 span { color: #4ADE80; }
-.role { font-family: "Space Grotesk"; font-size: 24px; }
-.loc { color: #9CA3AF; margin-top: 6px; font-size: 17px; }
-.loc b { color: #F4F4F0; }
-.desc { color: #B6BCC6; font-size: 18px; margin-top: 22px; max-width: 600px; }
-.chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
-.chip { border: 1px solid rgba(255,255,255,.14); background: #13161B; border-radius: 999px; padding: 8px 16px; font-size: 14px; color: #E5E7EB; }
-.chip.g { border-color: rgba(74,222,128,.45); color: #86EFAC; }
-.cta { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
-.pill { display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(248,113,113,.45); background: rgba(248,113,113,.08); color: #FCA5A5; border-radius: 999px; padding: 7px 15px; font-size: 12.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
-.pill i { width: 7px; height: 7px; border-radius: 50%; background: #F87171; }
-.hero .note { margin-top: 28px; }
-.fan { position: relative; height: 640px; }
-.fan .f { position: absolute; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 70px rgba(0,0,0,.55); background: #000; }
-.fan img { display: block; width: 100%; height: auto; }
-.fan .a { left: 2%; top: 80px; width: 40%; transform: rotate(-6deg); }
-.fan .c { right: 2%; top: 110px; width: 40%; transform: rotate(6deg); }
-.fan .b { left: 28%; top: 0; width: 44%; z-index: 2; }
-section { padding: 70px 0; border-top: 1px solid rgba(255,255,255,.06); }
-.shead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 38px; flex-wrap: wrap; }
-.shead h2 { font-size: clamp(32px, 4vw, 50px); margin-top: 12px; line-height: 1.05; }
-.shead p { color: #9CA3AF; max-width: 520px; font-size: 17px; }
-.card { background: #13161B; border: 1px solid rgba(255,255,255,.08); border-radius: 22px; }
-.vgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-.vcard { overflow: hidden; display: flex; flex-direction: column; }
-.vcard video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #000; }
-.vcard .body { padding: 18px 18px 20px; }
-.vcard .fmt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #4ADE80; font-weight: 700; }
-.vcard .ab { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #9CA3AF; margin-top: 10px; }
-.vcard .hook { font-family: "Space Grotesk"; font-size: 19px; line-height: 1.3; margin-top: 4px; }
-.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.badges span { font-size: 11.5px; color: #C9CED6; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 3px 10px; }
-.badges span.f { color: #6B7280; border-style: dashed; }
-.formats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 26px; }
-.fcard { display: grid; grid-template-columns: 190px 1fr; gap: 22px; padding: 22px; align-items: center; }
-.fcard img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); }
-.fcard h3 { font-size: 24px; margin: 8px 0 8px; }
-.fcard p { color: #A8AFBA; font-size: 15.5px; }
-.ggrid { display: grid; grid-template-columns: 2.1fr 1fr 1fr 1fr; gap: 20px; align-items: start; }
-.gitem { padding: 16px; cursor: zoom-in; }
-.gitem .imgbox { background: #fff; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-.gitem.dark .imgbox { background: #0B0D10; }
-.gitem img { display: block; width: 100%; height: auto; }
-.gitem h4 { font-size: 17px; margin-top: 14px; }
-.gitem p { color: #9CA3AF; font-size: 14px; margin-top: 4px; }
-.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-.step { padding: 26px 22px 30px; position: relative; }
-.step .num { font-family: "Space Grotesk"; font-size: 44px; font-weight: 700; color: transparent; -webkit-text-stroke: 1.4px #4ADE80; line-height: 1; }
-.step h3 { font-size: 21px; line-height: 1.2; margin: 18px 0 10px; }
-.step p { color: #A8AFBA; font-size: 15px; }
-.step::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: linear-gradient(90deg, #4ADE80, #84CC16); }
-.tools { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; margin-top: 22px; }
-.tools .card { padding: 26px 28px; }
-.tools h4 { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #4ADE80; margin-bottom: 16px; }
-.tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
-.t { color: #C9CED6; font-size: 15px; }
-.t b { color: #F4F4F0; display: block; font-size: 17px; }
-.t code, .tools code { color: #C7D2FE; font-family: inherit; font-size: .95em; }
-.tools p { color: #C9CED6; font-size: 15.5px; }
-.guard { color: #FCA5A5 !important; margin-top: 10px; }
-.packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.pack { padding: 30px; display: flex; flex-direction: column; }
-.pack.feat { border-color: rgba(74,222,128,.5); background: linear-gradient(180deg, rgba(74,222,128,.07), #13161B 50%); }
-.pack .pk { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #9CA3AF; font-weight: 600; }
-.pack h3 { font-size: 28px; margin: 8px 0 6px; }
-.pack .for { color: #A8AFBA; font-size: 15.5px; min-height: 48px; }
-.pack ul { margin: 14px 0 22px; flex: 1; }
-.pack li { list-style: none; padding: 9px 0 9px 28px; position: relative; border-top: 1px solid rgba(255,255,255,.06); font-size: 15.5px; color: #DDE1E7; }
-.pack li::before { content: ""; position: absolute; left: 2px; top: 16px; width: 11px; height: 6px; border-left: 2.5px solid #4ADE80; border-bottom: 2.5px solid #4ADE80; transform: rotate(-45deg); }
-.price { align-self: flex-start; background: #4ADE80; color: #0B0D10; font-family: "Space Grotesk"; font-weight: 600; border-radius: 999px; padding: 7px 16px; }
-.bottom { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; margin-top: 22px; }
-.bottom .card { padding: 26px 30px; }
-.bottom h4 { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #4ADE80; margin-bottom: 12px; }
-.contact { display: flex; gap: 10px; flex-wrap: wrap; }
-.contact span { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 8px 16px; }
-.contact b { color: #4ADE80; }
-.disc { color: #B6BCC6; font-size: 15px; }
-footer { border-top: 1px solid rgba(255,255,255,.07); padding: 34px 0 44px; color: #6B7280; font-size: 14px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-#lb { position: fixed; inset: 0; background: rgba(5,6,8,.92); display: none; align-items: center; justify-content: center; z-index: 50; padding: 30px; cursor: zoom-out; }
-#lb.open { display: flex; }
-#lb img { max-width: 94vw; max-height: 92vh; border-radius: 12px; }
-@media (max-width: 1000px) { .hero { grid-template-columns: 1fr; } .fan { height: 560px; max-width: 520px; } .vgrid { grid-template-columns: repeat(2, 1fr); } .steps { grid-template-columns: repeat(2, 1fr); } .ggrid { grid-template-columns: 1fr 1fr; } .ggrid .gitem:first-child { grid-column: span 2; } .packs, .tools, .formats, .bottom { grid-template-columns: 1fr; } .links { display: none; } }
-@media (max-width: 560px) { .vgrid, .steps, .ggrid, .tgrid { grid-template-columns: 1fr; } .ggrid .gitem:first-child { grid-column: auto; } .fcard { grid-template-columns: 130px 1fr; } }
-</style></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blake James · AI UGC Creative Portfolio</title>
+  <meta name="description" content="Blake James AI UGC portfolio: Case Study 02 Multi-Model ads for Ball AI and Daily Hydration, plus Case Study 01 Mitten Extracts spec campaign. Spec / Concept Samples.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234ADE80'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='13' font-family='Arial' font-weight='700' fill='%230B0D10'%3EBJ%3C/text%3E%3C/svg%3E">
+  <style>
+    @font-face { font-family: "Inter"; src: url("./assets/fonts/Inter.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Space Grotesk"; src: url("./assets/fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #0B0D10; color: #F4F4F0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(1000px 600px at 88% -8%, rgba(74,222,128,.11), transparent 60%), radial-gradient(760px 520px at -8% 90%, rgba(245,158,11,.06), transparent 60%); }
+    h1,h2,h3,h4 { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    img, video { max-width: 100%; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; position: relative; }
+    nav { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); background: rgba(11,13,16,.84); border-bottom: 1px solid rgba(255,255,255,.07); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 72px; padding-top: 10px; padding-bottom: 10px; flex-wrap: nowrap; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk"; font-weight: 600; font-size: 16px; white-space: nowrap; }
+    .mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #4ADE80, #F59E0B); color: #0B0D10; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; flex: 0 0 auto; }
+    .links { display: flex; gap: 16px; font-size: 14px; color: #A8AFBA; flex-wrap: nowrap; white-space: nowrap; }
+    .links a:hover, .links a.active { color: #4ADE80; }
+    .nav-cta { display: flex; gap: 8px; flex-wrap: nowrap; justify-content: flex-end; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #4ADE80; color: #0B0D10; font-weight: 600; border-radius: 999px; padding: 9px 14px; font-size: 13.5px; border: 0; white-space: nowrap; }
+    .btn.ghost { background: transparent; color: #F4F4F0; border: 1px solid rgba(255,255,255,.18); }
+    .btn.amber { background: #F59E0B; color: #0B0D10; }
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: 72px 0 56px; }
+    .eyebrow { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: #4ADE80; font-weight: 600; }
+    .hero h1 { font-size: clamp(42px, 6vw, 76px); line-height: .96; margin: 18px 0 0; letter-spacing: -0.035em; }
+    .hero h1 span { color: #4ADE80; }
+    .hero .cs { font-family: "Space Grotesk"; font-size: 24px; margin-top: 22px; }
+    .hero .cs b { color: #FBBF24; font-weight: 600; }
+    .loc { color: #9CA3AF; margin-top: 12px; font-size: 17px; }
+    .loc b { color: #F4F4F0; }
+    .desc { color: #B6BCC6; font-size: 17.5px; margin-top: 18px; max-width: 620px; }
+    .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+    .chip { border: 1px solid rgba(255,255,255,.14); background: #13161B; border-radius: 999px; padding: 7px 15px; font-size: 13.5px; color: #E5E7EB; }
+    .chip.g { border-color: rgba(74,222,128,.45); color: #86EFAC; }
+    .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .pill { display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(245,158,11,.5); background: rgba(245,158,11,.08); color: #FCD34D; border-radius: 999px; padding: 7px 16px; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .pill i { width: 7px; height: 7px; border-radius: 50%; background: #F59E0B; }
+    .hero .note { margin-top: 26px; }
+    .fan { position: relative; height: 620px; }
+    .fan img { position: absolute; width: 42%; border-radius: 20px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 70px rgba(0,0,0,.55); background: #000; }
+    .fan .a { left: 0; top: 108px; transform: rotate(-7deg); }
+    .fan .d { right: 0; top: 108px; transform: rotate(7deg); }
+    .fan .b { left: 22%; top: 36px; transform: rotate(-2deg); z-index: 2; width: 44%; }
+    .fan .c { left: 36%; top: 8px; transform: rotate(3deg); z-index: 3; width: 44%; }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; padding: 8px 0 28px; }
+    .tab { border: 1px solid rgba(255,255,255,.12); background: #13161B; color: #C9CED6; border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 600; }
+    .tab:hover, .tab.active { border-color: rgba(74,222,128,.5); color: #86EFAC; background: rgba(74,222,128,.08); }
+    section, #top, #cs01, #cs02, #work, #gallery, #showcase, #process, #packages, #decks { scroll-margin-top: 92px; }
+    section { padding: 72px 0; border-top: 1px solid rgba(255,255,255,.06); }
+    .kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #4ADE80; font-weight: 600; }
+    .kicker::before { content: ""; width: 30px; height: 2px; background: #4ADE80; }
+    h2.title { font-size: clamp(30px, 4vw, 46px); line-height: 1.08; margin: 12px 0 12px; }
+    .lead { color: #A8AFBA; font-size: 17.5px; max-width: 860px; }
+    .shead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 34px; flex-wrap: wrap; }
+    .shead p { color: #9CA3AF; max-width: 520px; font-size: 16.5px; }
+    .card { background: #13161B; border: 1px solid rgba(255,255,255,.08); border-radius: 20px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 32px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 28px; }
+    .pad { padding: 24px 26px; }
+    .tagline { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    .amber { color: #FBBF24; } .green { color: #4ADE80; }
+    .setc { display: grid; grid-template-columns: 1fr 160px; gap: 20px; }
+    .setc h3 { font-size: 26px; margin: 6px 0 4px; }
+    .setc .who { color: #C9CED6; }
+    .setc img { width: 100%; border-radius: 14px; display: block; border: 1px solid rgba(255,255,255,.12); }
+    dl.kv { margin-top: 14px; display: grid; grid-template-columns: 90px 1fr; row-gap: 7px; font-size: 15px; }
+    dl.kv dt { color: #8B93A1; }
+    .mini h4 { font-size: 20px; margin-bottom: 6px; } .mini p { color: #A8AFBA; font-size: 15.5px; }
+    .idc { padding: 14px; }
+    .idc img { width: 100%; display: block; border-radius: 12px; cursor: zoom-in; }
+    .idc .asym { padding: 14px 8px 6px; font-size: 15px; color: #C9CED6; }
+    .idc .asym b { color: #FBBF24; }
+    .hint { font-size: 13px; color: #8B93A1; padding: 8px 8px 4px; }
+    .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+    .steps4 .card { padding: 18px 20px; } .steps4 h4 { font-size: 18px; margin-bottom: 5px; } .steps4 p { font-size: 14.5px; color: #A8AFBA; }
+    .ops { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 32px; }
+    .flow { display: flex; flex-direction: column; gap: 12px; }
+    .fstep { display: grid; grid-template-columns: 54px 1fr; gap: 16px; padding: 16px 20px; align-items: center; }
+    .fstep .n { font-family: "Space Grotesk"; font-size: 30px; font-weight: 700; color: transparent; -webkit-text-stroke: 1.5px #4ADE80; }
+    .fstep h4 { font-size: 18px; } .fstep p { font-size: 15px; color: #A8AFBA; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th { text-align: left; color: #8B93A1; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 8px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    td { padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,.06); }
+    td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.tot td { color: #4ADE80; font-weight: 600; border: none; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 16px; }
+    .stat { background: #0B0D10; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 12px 14px; }
+    .stat b { display: block; font-family: "Space Grotesk"; font-size: 24px; color: #FBBF24; } .stat span { font-size: 13px; color: #9CA3AF; }
+    .sheet { margin-top: 18px; } .sheet img { width: 100%; display: block; border-radius: 12px; cursor: zoom-in; }
+    .post { display: grid; grid-template-columns: 420px 1fr; gap: 24px; margin-top: 32px; }
+    .ba .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ba img { width: 100%; border-radius: 12px; display: block; }
+    .ba figcaption { text-align: center; font-size: 12px; color: #9CA3AF; margin-top: 6px; letter-spacing: .08em; text-transform: uppercase; }
+    .ba p { font-size: 14.5px; color: #C9CED6; margin-top: 12px; }
+    .tl { display: grid; grid-template-columns: 2fr .8fr .7fr; gap: 6px; margin-bottom: 16px; }
+    .tl div { border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 600; }
+    .tl small { display: block; font-weight: 500; font-size: 12.5px; opacity: .85; }
+    .tl .a { background: rgba(74,222,128,.16); border: 1px solid rgba(74,222,128,.45); color: #BBF7D0; }
+    .tl .b { background: rgba(245,158,11,.16); border: 1px solid rgba(245,158,11,.5); color: #FDE68A; }
+    .tl .c { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); }
+    .plist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pi { background: #13161B; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 14px 18px; }
+    .pi h4 { font-size: 17px; margin-bottom: 4px; } .pi p { font-size: 14.5px; color: #A8AFBA; }
+    .sethead { display: flex; justify-content: space-between; align-items: baseline; margin-top: 40px; gap: 12px; flex-wrap: wrap; }
+    .sethead h3 { font-size: 28px; } .sethead span { color: #9CA3AF; font-size: 15px; }
+    .vids { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 18px; }
+    .vid { padding: 22px; display: grid; grid-template-columns: 250px 1fr; gap: 24px; align-items: start; }
+    .phone { width: 250px; aspect-ratio: 9 / 16; border-radius: 16px; background: #000; display: block; border: 1px solid rgba(255,255,255,.12); object-fit: contain; }
+    .vid .cid { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #4ADE80; }
+    .vid h4 { font-size: 24px; margin: 4px 0 10px; }
+    .model { display: inline-block; font-size: 12.5px; color: #C7D2FE; background: rgba(99,102,241,.12); border: 1px solid rgba(129,140,248,.35); border-radius: 999px; padding: 4px 11px; }
+    .hk { display: inline-block; background: #fff; color: #111; font-weight: 700; font-size: 15.5px; border-radius: 999px; padding: 6px 16px; margin: 12px 0 6px; }
+    .vid dl { display: grid; grid-template-columns: 76px 1fr; row-gap: 6px; font-size: 14.5px; margin-top: 8px; }
+    .vid dt { color: #8B93A1; } .vid dd { color: #DDE1E7; }
+    .fstrip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; max-width: 640px; }
+    .fstrip img { width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); display: block; cursor: zoom-in; }
+    .fstrip figcaption { text-align: center; font-size: 11.5px; color: #9CA3AF; margin-top: 5px; letter-spacing: .06em; text-transform: uppercase; }
+    .vgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .vcard { overflow: hidden; display: flex; flex-direction: column; }
+    .vcard video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #000; }
+    .vcard .body { padding: 18px 18px 20px; }
+    .vcard .fmt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #4ADE80; font-weight: 700; }
+    .vcard .ab { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #9CA3AF; margin-top: 10px; }
+    .vcard .hook { font-family: "Space Grotesk"; font-size: 18px; line-height: 1.3; margin-top: 4px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .badges span { font-size: 11.5px; color: #C9CED6; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 3px 10px; }
+    .badges span.f { color: #6B7280; border-style: dashed; }
+    .formats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+    .fcard { display: grid; grid-template-columns: 180px 1fr; gap: 20px; padding: 20px; align-items: center; }
+    .fcard img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); }
+    .fcard h3 { font-size: 24px; margin: 8px 0; }
+    .fcard p { color: #A8AFBA; font-size: 15.5px; }
+    .ggrid { display: grid; grid-template-columns: 2.1fr 1fr 1fr 1fr; gap: 18px; align-items: start; }
+    .gitem { padding: 16px; cursor: zoom-in; }
+    .gitem .imgbox { background: #fff; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .gitem.dark .imgbox { background: #0B0D10; }
+    .gitem img { display: block; width: 100%; height: auto; }
+    .gitem h4 { font-size: 17px; margin-top: 14px; }
+    .gitem p { color: #9CA3AF; font-size: 14px; margin-top: 4px; }
+    .steps5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .step { padding: 24px 20px 28px; position: relative; }
+    .step .num { font-family: "Space Grotesk"; font-size: 40px; font-weight: 700; color: transparent; -webkit-text-stroke: 1.4px #4ADE80; line-height: 1; }
+    .step h3 { font-size: 20px; line-height: 1.2; margin: 16px 0 10px; }
+    .step p { color: #A8AFBA; font-size: 14.5px; }
+    .step::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: linear-gradient(90deg, #4ADE80, #84CC16); }
+    .tools { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; margin-top: 22px; }
+    .tools .card { padding: 24px 26px; }
+    .tools h4 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #4ADE80; margin-bottom: 14px; }
+    .tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+    .t { color: #C9CED6; font-size: 15px; }
+    .t b { color: #F4F4F0; display: block; font-size: 17px; }
+    .t code, .tools code { color: #C7D2FE; font-family: inherit; font-size: .95em; }
+    .tools p { color: #C9CED6; font-size: 15.5px; }
+    .guard { color: #FCA5A5 !important; margin-top: 10px; }
+    .pipeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+    .pipeline .card { padding: 26px 24px; }
+    .pipeline h3 { font-size: 24px; margin: 10px 0 10px; }
+    .pipeline p { color: #A8AFBA; font-size: 15.5px; }
+    .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .pack { padding: 28px; display: flex; flex-direction: column; }
+    .pack.feat { border-color: rgba(74,222,128,.5); background: linear-gradient(180deg, rgba(74,222,128,.07), #13161B 50%); }
+    .pack .pk { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #9CA3AF; font-weight: 600; }
+    .pack h3 { font-size: 26px; margin: 8px 0 6px; }
+    .pack .for { color: #A8AFBA; font-size: 15.5px; min-height: 48px; }
+    .pack ul { margin: 14px 0 22px; flex: 1; }
+    .pack li { list-style: none; padding: 9px 0 9px 28px; position: relative; border-top: 1px solid rgba(255,255,255,.06); font-size: 15px; color: #DDE1E7; }
+    .pack li::before { content: ""; position: absolute; left: 2px; top: 16px; width: 11px; height: 6px; border-left: 2.5px solid #4ADE80; border-bottom: 2.5px solid #4ADE80; transform: rotate(-45deg); }
+    .price { align-self: flex-start; background: #4ADE80; color: #0B0D10; font-family: "Space Grotesk"; font-weight: 600; border-radius: 999px; padding: 7px 16px; }
+    .decks { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+    .deck { padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .deck h3 { font-size: 24px; }
+    .deck p { color: #A8AFBA; }
+    .deck .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .bottom { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; margin-top: 22px; }
+    .bottom .card { padding: 24px 28px; }
+    .bottom h4 { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #4ADE80; margin-bottom: 12px; }
+    .contact { display: flex; gap: 10px; flex-wrap: wrap; }
+    .contact span { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 8px 16px; }
+    .contact b { color: #4ADE80; }
+    .disc { color: #B6BCC6; font-size: 15px; }
+    .pk { padding: 24px 26px; } .pk h4 { font-size: 20px; margin-bottom: 10px; }
+    .pk li { list-style: none; display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 16px; }
+    .pk li span { color: #9CA3AF; }
+    footer { border-top: 1px solid rgba(255,255,255,.07); padding: 32px 0 44px; color: #6B7280; font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    #lb { position: fixed; inset: 0; background: rgba(5,6,8,.92); display: none; align-items: center; justify-content: center; z-index: 50; padding: 30px; cursor: zoom-out; }
+    #lb.open { display: flex; }
+    #lb img { max-width: 94vw; max-height: 92vh; border-radius: 12px; }
+    @media (max-width: 1100px) {
+      .links { display: none; }
+      .hero, .grid2, .ops, .post, .tools, .formats, .bottom, .decks, .pipeline { grid-template-columns: 1fr; }
+      .vgrid, .steps5, .ggrid, .packs, .grid3, .steps4 { grid-template-columns: 1fr 1fr; }
+      .ggrid .gitem:first-child { grid-column: span 2; }
+      .fan { height: 540px; max-width: 520px; }
+      .vid { grid-template-columns: 1fr; }
+      .phone { width: min(100%, 320px); }
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 0 18px; }
+      nav .wrap { align-items: flex-start; flex-wrap: wrap; min-height: 0; }
+      .nav-cta { flex-wrap: wrap; }
+      .brand { font-size: 15px; }
+      section, #top, #cs01, #cs02, #work, #gallery, #showcase, #process, #packages, #decks { scroll-margin-top: 128px; }
+      .hero { padding-top: 28px; }
+      .fan { display: grid; grid-template-columns: 1fr 1fr; height: auto; max-width: none; gap: 10px; margin-top: 8px; }
+      .fan img,
+      .fan img.a,
+      .fan img.b,
+      .fan img.c,
+      .fan img.d { position: static; width: 100%; left: auto; right: auto; top: auto; transform: none; }
+      .vgrid, .steps5, .ggrid, .packs, .grid3, .steps4, .tgrid, .plist, .stats, .fstrip { grid-template-columns: 1fr; }
+      .ggrid .gitem:first-child { grid-column: auto; }
+      .fcard, .setc, .vid { grid-template-columns: 1fr; }
+      .tl { grid-template-columns: 1fr; }
+      .phone { width: 100%; max-width: 360px; margin: 0 auto; }
+      .nav-cta .btn { padding: 8px 12px; font-size: 13px; }
+    }
+  </style>
+</head>
 <body>
-<nav><div class="wrap">
-  <a class="brand" href="#top"><span class="mark">BJ</span>Blake James</a>
-  <div class="links"><a href="#work">Spec Ads</a><a href="#gallery">Casting &amp; Refs</a><a href="#process">Process</a><a href="#packages">Packages</a></div>
-  <a class="btn" href="./Blake-James-AI-UGC-Portfolio.pdf" download>Download PDF Deck</a>
-</div></nav>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">BJ</span>Blake James · AI UGC Creative Studio</a>
+    <div class="links">
+      <a href="#cs02">Case Study 02</a>
+      <a href="#cs01">Case Study 01</a>
+      <a href="#process">Process</a>
+      <a href="#packages">Packages</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn" href="./Blake-James-AI-UGC-Case-Study-Portfolio.pdf" download>Case Study 02 PDF</a>
+      <a class="btn ghost" href="./Blake-James-AI-UGC-Portfolio.pdf" download>Case Study 01 PDF</a>
+    </div>
+  </div>
+</nav>
 
 <div class="wrap" id="top">
   <div class="hero">
     <div>
-      <div class="kicker">AI UGC Creative Portfolio</div>
-      <h1>Native 9:16<br>AI UGC ads that<br><span>feel real.</span></h1>
-      <div class="role">AI UGC Creative Director &amp; Producer</div>
-      <div class="loc">Portage, MI · Remote · X: <b>@BajiSemaji</b></div>
-      <p class="desc">Buyer-cast AI characters, product-accurate packaging, and fast A/B on-screen hook variants for TikTok, Reels and Shorts, built on Krea AI with a local post-production hook pipeline.</p>
-      <div class="chips"><span class="chip g">9:16 Vertical</span><span class="chip">Character Consistency</span><span class="chip">Product-Accurate Refs</span><span class="chip">A/B Hook Variants</span></div>
-      <div class="cta"><a class="btn" href="#work">Watch the spec ads</a><a class="btn ghost" href="#process">See the 5-step process</a></div>
-      <div class="note"><span class="pill"><i></i>Featured showcase: Spec / Concept Sample</span></div>
+      <div class="eyebrow">Portfolio Case Study · 02</div>
+      <h1>Multi-Model<br><span>AI UGC</span><br>Case Study</h1>
+      <div class="cs"><b>2 New Creator Models</b> · 4 × 15s Vertical Ads</div>
+      <div class="loc"><b>@BajiSemaji</b> · Portage, MI · Remote</div>
+      <p class="desc">Ball AI sports-parent spec plus Daily Hydration DTC, built with a locked 4-angle Character ID, hybrid Seedance / Kling routing, and a local 15.0s post pipeline. Case Study 01, the Mitten Extracts spec campaign, stays fully playable below.</p>
+      <div class="chips">
+        <span class="chip g">Krea AI · GPT Image 2.5</span>
+        <span class="chip g">Seedance 2.5 · 720p</span>
+        <span class="chip g">Kling 3.0 Standard</span>
+        <span class="chip">Local ffmpeg + Python/Pillow</span>
+        <span class="chip">4-Angle Character ID Lock</span>
+      </div>
+      <div class="cta">
+        <a class="btn" href="#showcase">Watch Case Study 02 ads</a>
+        <a class="btn ghost" href="#cs01">Open Case Study 01</a>
+      </div>
+      <div class="note"><span class="pill"><i></i>Spec / Concept Sample — not an official client endorsement</span></div>
     </div>
-    <div class="fan">
-      <div class="f a"><img src="./assets/poster-couch-unboxing-hook5.jpg" alt="Couch Unboxing hook variant B frame"></div>
-      <div class="f c"><img src="./assets/poster-reaction-review-hook9.jpg" alt="Candid Reaction Review hook variant B frame"></div>
-      <div class="f b"><img src="./assets/poster-couch-unboxing-hook7.jpg" alt="Couch Unboxing hook variant A frame"></div>
+    <div class="fan" aria-hidden="true">
+      <img class="a" src="./assets/v2/poster-A2.jpg" alt="Marcus form score hook frame">
+      <img class="d" src="./assets/v2/poster-B2.jpg" alt="Naomi routine switch hook frame">
+      <img class="b" src="./assets/v2/poster-B1.jpg" alt="Naomi morning pour hook frame">
+      <img class="c" src="./assets/v2/poster-A1.jpg" alt="Marcus price shock hook frame">
     </div>
+  </div>
+  <div class="tabs" role="navigation" aria-label="Case studies">
+    <a class="tab active" href="#cs02">Case Study 02 · Multi-Model AI UGC</a>
+    <a class="tab" href="#cs01">Case Study 01 · Mitten Extracts Spec</a>
+    <a class="tab" href="#process">Shared production pipeline</a>
   </div>
 </div>
 
-<section id="work"><div class="wrap">
-  <div class="shead"><div><div class="kicker">Featured Spec Case Study · Mitten Extracts</div><h2>4 finished 9:16 AI UGC ads</h2></div>
-    <div><span class="pill"><i></i>Spec / Concept Sample · not a client endorsement</span><p style="margin-top:12px">Two native formats, each with two A/B on-screen hook variants. Press play to watch with native audio.</p></div></div>
-  <div class="vgrid">
-    <div class="card vcard">
-      <video controls playsinline preload="metadata" poster="./assets/poster-couch-unboxing-hook7.jpg"><source src="./assets/couch-unboxing-hook7.mp4" type="video/mp4">Your browser cannot play this video. Open ./assets/couch-unboxing-hook7.mp4 directly.</video>
-      <div class="body"><div class="fmt">Format 01 · Couch Unboxing</div><div class="ab">Hook Variant A</div><div class="hook">“Opened this jar and my whole living room smelled like strawberries.”</div>
-      <div class="badges"><span>9:16 · 10s</span><span>Native audio</span><span>Krea AI video</span><span>Local ffmpeg hook · 0.0s–3.8s</span><span class="f">couch-unboxing-hook7.mp4</span></div></div>
-    </div>
-<div class="card vcard">
-      <video controls playsinline preload="metadata" poster="./assets/poster-couch-unboxing-hook5.jpg"><source src="./assets/couch-unboxing-hook5.mp4" type="video/mp4">Your browser cannot play this video. Open ./assets/couch-unboxing-hook5.mp4 directly.</video>
-      <div class="body"><div class="fmt">Format 01 · Couch Unboxing</div><div class="ab">Hook Variant B</div><div class="hook">“Wait till you see how tiny these liquid diamond minis are.”</div>
-      <div class="badges"><span>9:16 · 10s</span><span>Native audio</span><span>Krea AI video</span><span>Local ffmpeg hook · 0.0s–3.8s</span><span class="f">couch-unboxing-hook5.mp4</span></div></div>
-    </div>
-<div class="card vcard">
-      <video controls playsinline preload="metadata" poster="./assets/poster-reaction-review-hook2.jpg"><source src="./assets/reaction-review-hook2.mp4" type="video/mp4">Your browser cannot play this video. Open ./assets/reaction-review-hook2.mp4 directly.</video>
-      <div class="body"><div class="fmt">Format 02 · Candid Reaction Review</div><div class="ab">Hook Variant A</div><div class="hook">“Honest review from someone who hates couch-lock during game night.”</div>
-      <div class="badges"><span>9:16 · 10s</span><span>Native audio</span><span>Krea AI video</span><span>Local ffmpeg hook · 0.0s–3.8s</span><span class="f">reaction-review-hook2.mp4</span></div></div>
-    </div>
-<div class="card vcard">
-      <video controls playsinline preload="metadata" poster="./assets/poster-reaction-review-hook9.jpg"><source src="./assets/reaction-review-hook9.mp4" type="video/mp4">Your browser cannot play this video. Open ./assets/reaction-review-hook9.mp4 directly.</video>
-      <div class="body"><div class="fmt">Format 02 · Candid Reaction Review</div><div class="ab">Hook Variant B</div><div class="hook">“Zero couch-lock, actually tastes like strawberry, done in 5 minutes.”</div>
-      <div class="badges"><span>9:16 · 10s</span><span>Native audio</span><span>Krea AI video</span><span>Local ffmpeg hook · 0.0s–3.8s</span><span class="f">reaction-review-hook9.mp4</span></div></div>
-    </div>
+<!-- CASE STUDY 02 -->
+<section id="cs02">
+  <div class="wrap">
+    <div class="kicker">Case Study 02 · Multi-Model AI UGC</div>
+    <h2 class="title">Ball AI Marcus 2×15s + Daily Hydration Naomi 2×15s</h2>
+    <p class="lead">Two new creators, two worlds, one repeatable system. This is the active pitch case study: prove the same pipeline can cast a different face, age, setting and lighting family, then ship native-looking 9:16 ads.</p>
   </div>
-  <div class="formats">
-    <div class="card fcard"><img src="./assets/step4-couch-unboxing-final.jpg" alt="Couch Unboxing production still"><div><div class="fmt" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4ADE80;font-weight:700">Format 01</div><h3>Couch Unboxing</h3><p>A relaxed off-duty couch moment: she holds up the jar, unscrews the cap, shows the minis inside and lifts one out, then reaches for the game controller. Approved 9:16 production still shown.</p></div></div>
-    <div class="card fcard"><img src="./assets/step4-reaction-review-jar-v2.jpg" alt="Candid Reaction Review production still"><div><div class="fmt" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4ADE80;font-weight:700">Format 02</div><h3>Candid Reaction Review</h3><p>A handheld selfie-style review at a gaming desk: she holds the labeled jar up to the lens and talks straight to camera, ending on a relaxed smile. Approved 9:16 production still shown.</p></div></div>
-  </div>
-</div></section>
+</section>
 
-<section id="gallery"><div class="wrap">
-  <div class="shead"><div><div class="kicker">Casting &amp; Product Accuracy</div><h2>One locked character. The real product.</h2></div>
-    <p>Click any image to view it full size. The Character ID Card locks the talent; the exact product reference keeps packaging and contents honest.</p></div>
-  <div class="ggrid">
-    <div class="card gitem " data-full="./assets/character-id-card-v2.jpg"><div class="imgbox"><img src="./assets/character-id-card-v2.jpg" alt="4-Angle Character ID Card"></div><h4>4-Angle Character ID Card</h4><p>Full body · 3/4 turn · side profile · face close-up</p></div>
-<div class="card gitem " data-full="./assets/product-jar-and-preroll-ref.jpg"><div class="imgbox"><img src="./assets/product-jar-and-preroll-ref.jpg" alt="Exact Product Reference"></div><h4>Exact Product Reference</h4><p>Jar exterior + single mini pre-roll, used to lock color, label and scale</p></div>
-<div class="card gitem dark" data-full="./assets/step4-couch-unboxing-final.jpg"><div class="imgbox"><img src="./assets/step4-couch-unboxing-final.jpg" alt="Production Still · Couch Unboxing"></div><h4>Production Still · Couch Unboxing</h4><p>Approved 9:16 start frame for Format 01</p></div>
-<div class="card gitem dark" data-full="./assets/step4-reaction-review-jar-v2.jpg"><div class="imgbox"><img src="./assets/step4-reaction-review-jar-v2.jpg" alt="Production Still · Candid Reaction Review"></div><h4>Production Still · Candid Reaction Review</h4><p>Approved 9:16 start frame for Format 02</p></div>
+<section id="brief">
+  <div class="wrap">
+    <div class="kicker">Step 01 · Concept &amp; Brief Strategy</div>
+    <h2 class="title">Two new creators, two worlds, one repeatable system</h2>
+    <p class="lead">Before pitching Ball AI, the brief was portfolio variety: prove the same pipeline can cast a different face, age, setting and lighting family — and still ship native-looking 9:16 ads.</p>
+    <div class="grid2">
+      <div class="card pad setc">
+        <div>
+          <div class="tagline amber">Set A · Ball AI Spec (Consumer Sports App)</div>
+          <h3>Golden-Hour Outdoor Sports Parent</h3>
+          <div class="who">Marcus · 40 · Black suburban basketball dad</div>
+          <dl class="kv">
+            <dt>Setting</dt><dd>Suburban driveway at golden hour — hoop, open SUV hatch, basketball</dd>
+            <dt>Buyer</dt><dd>Parents pricing youth-sports training</dd>
+            <dt>Formats</dt><dd>A1 talking-head price-shock hook · A2 phone-screen form-score demo</dd>
+            <dt>Casting</dt><dd>Adult-only — the kid is mentioned in speech only, never on camera</dd>
+          </dl>
+        </div>
+        <img src="./assets/v2/poster-A1.jpg" alt="Clip A1 hook frame">
+      </div>
+      <div class="card pad setc">
+        <div>
+          <div class="tagline green">Set B · Daily Hydration Spec (DTC Wellness)</div>
+          <h3>Bright Sunlit Morning Kitchen</h3>
+          <div class="who">Naomi · 31 · Morning-routine wellness creator</div>
+          <dl class="kv">
+            <dt>Setting</dt><dd>Bright white kitchen, high-key morning window light</dd>
+            <dt>Buyer</dt><dd>DTC hydration shoppers fighting the 3 PM slump</dd>
+            <dt>Formats</dt><dd>B1 morning pour &amp; sip · B2 honest “routine switch” review</dd>
+            <dt>Product</dt><dd>Unbranded sage electrolyte stick — zero third-party trademarks</dd>
+          </dl>
+        </div>
+        <img src="./assets/v2/poster-B2.jpg" alt="Clip B2 hook frame">
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card pad mini"><h4>Range sells the system</h4><p>Three personas now span the 20s, 30s and 40s, both genders and three lighting families — so a founder can picture their own customer on screen.</p></div>
+      <div class="card pad mini"><h4>Native formats per vertical</h4><p>Sports apps lean on talking-head frustration hooks; hydration ads lean on the “Good morning” kitchen pour. Each set mirrors the format its category already rewards.</p></div>
+      <div class="card pad mini"><h4>Brand-safe by design</h4><p>Adult-only casting, no logos on wardrobe or packaging, no health or price claims beyond the brand’s own copy, and a visible Spec / Concept label on every clip.</p></div>
+    </div>
   </div>
-  <div class="tools" style="margin-top:22px"><div class="card"><h4>Why exact product references</h4><p>Passing the exact product exterior and interior/contents photos as reference images stops the model from inventing labels, colors, caps or contents. Each video starts from the approved still with the product reference attached, so labels, hands and interior details hold through motion, and zoomed label and hand crops are compared against the reference before a draft is approved.</p></div>
-  <div class="card"><h4>Consistency lock</h4><p>Glasses, huggie earrings, colorblock cardigan, cherry-red crossbody and wide-leg trousers stay identical from the casting card into every still and video.</p></div></div>
-</div></section>
+</section>
 
-<section id="process"><div class="wrap">
-  <div class="shead"><div><div class="kicker">How every ad gets made</div><h2>A proven 5-step AI UGC pipeline</h2></div></div>
-  <div class="steps">
-    <div class="card step"><div class="num">01</div><h3>Buyer &amp; Character ID</h3><p>Grounded target-buyer casting with intentional realism, wardrobe, and off-duty styling.</p></div>
-<div class="card step"><div class="num">02</div><h3>Multi-Angle Consistency Lock</h3><p>A 4-angle Character ID Card (full body, 3/4, profile, close-up) keeps the talent consistent across scenes and ads.</p></div>
-<div class="card step"><div class="num">03</div><h3>Format Strategy &amp; Stills</h3><p>Native UGC formats (Couch Unboxing, Candid Reaction Review) staged in 9:16 using exact product exterior + interior/contents reference photos, so the model never hallucinates packaging or contents.</p></div>
-<div class="card step"><div class="num">04</div><h3>Product-Accurate Video Gen</h3><p>9:16 video with native audio, passing both the start frame and product reference images to preserve labels, hands, and interior product details.</p></div>
-<div class="card step"><div class="num">05</div><h3>On-Screen Hook Variants</h3><p>Multiple native UGC hook lines per format, burned locally in the upper safe zone for fast A/B creative testing.</p></div>
+<section id="character">
+  <div class="wrap">
+    <div class="kicker">Step 02 · Character R&amp;D &amp; 4-Angle Consistency Lock</div>
+    <h2 class="title">Cast like a studio: give every creator a face that stays theirs</h2>
+    <p class="lead">Each creator gets a written character bible with intentional facial asymmetry, then a 4-angle ID card generated from one approved anchor draft. Click a card to view it full size.</p>
+    <div class="grid2">
+      <div class="card idc">
+        <img src="./assets/v2/marcus-id-card.jpg" alt="Marcus 4-angle Character ID Lock" data-lb>
+        <div class="hint">Click to enlarge</div>
+        <div class="asym"><b>Intentional asymmetry:</b> left brow slightly higher, small nick in right brow, faint nose-bridge bump, smile pulls right, right ear slightly more protruding, grey at left temple.</div>
+      </div>
+      <div class="card idc">
+        <img src="./assets/v2/naomi-id-card.jpg" alt="Naomi 4-angle Character ID Lock" data-lb>
+        <div class="hint">Click to enlarge</div>
+        <div class="asym"><b>Intentional asymmetry:</b> right eye slightly smaller, nose tip turns slightly right, crooked smile, beauty mark above upper lip, freckles denser on left cheek, darker roots under honey-blonde claw-clip hair.</div>
+      </div>
+    </div>
+    <div class="steps4">
+      <div class="card"><h4>1 · Anchor draft</h4><p>One approved front-facing GPT Image 2.5 draft becomes the identity source for each creator.</p></div>
+      <div class="card"><h4>2 · Reference lock</h4><p>¾, side profile and medium angles are generated with the anchor attached as a reference image.</p></div>
+      <div class="card"><h4>3 · Identity anchors</h4><p>A written list of face, hair and wardrobe traits is repeated in every prompt, plus anti-symmetry negatives.</p></div>
+      <div class="card"><h4>4 · No face drift</h4><p>The locked angles feed every start frame, so the same person carries across both clips in a set.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card idc">
+        <img src="./assets/v2/phase1-drafts-sheet.jpg" alt="Phase 1 drafts review sheet" data-lb>
+        <div class="hint">Phase 1 · 3 low-res drafts (Approval Gate #2) · click to enlarge</div>
+      </div>
+      <div class="card idc">
+        <img src="./assets/v2/naomi-prop-start.jpg" alt="Naomi prop start frame" data-lb style="width:auto;max-height:520px;margin:0 auto">
+        <div class="hint" style="text-align:center">Naomi prop start frame · unbranded sage stick + iced glass · click to enlarge</div>
+      </div>
+    </div>
   </div>
-  <div class="tools">
-    <div class="card"><h4>Krea AI · Generation Stack</h4><div class="tgrid">
-      <div class="t"><b>GPT Image 2.5</b><code>openai/gpt-image-2.5-flare</code> · 9:16 character &amp; prop-accurate stills</div>
-      <div class="t"><b>Seedance 2.5</b><code>bytedance/seedance-2-5</code> · 720p with native audio for product-accurate motion, hands &amp; label legibility</div>
-      <div class="t"><b>Kling 3.0</b><code>kling/kling-3.0</code> standard with audio · crisp, high-efficiency motion</div>
-      <div class="t"><b>Seedance 2.5 Flash</b> · 480p rapid, low-cost concept drafts</div>
-    </div></div>
-    <div class="card"><h4>Local Post-Production</h4><p>Python/Pillow + <code>ffmpeg</code> hook-overlay pipeline: rounded-pill native UGC hooks timed <b style="color:#F4F4F0">0.0s–3.8s</b> in the upper TikTok/Reels/Shorts safe zone above the eyebrows, at zero extra generation cost.</p><p class="guard">Budget-conscious: low-res drafts are approved before any full-res render.</p></div>
-  </div>
-</div></section>
+</section>
 
-<section id="packages"><div class="wrap">
-  <div class="shead"><div><div class="kicker">Work together</div><h2>Packages &amp; deliverables</h2></div><p>Every tier is customizable to your product, formats and platforms. Scope and rates are quoted per project.</p></div>
-  <div class="packs">
-    <div class="card pack "><div class="pk">Tier 01</div><h3>Concept Test Pack</h3><div class="for">Validate one AI UGC concept before committing budget.</div><ul><li>Buyer &amp; Character ID + Character ID Lock</li><li>1 native 9:16 UGC format</li><li>9:16 AI UGC video ad(s) with native audio</li><li>A/B on-screen hook variants</li><li>Low-res draft approval before full-res renders</li></ul><span class="price">Custom Quote</span></div>
-<div class="card pack feat"><div class="pk">Tier 02 · Multi-Format</div><h3>Paid Social Launch Pack</h3><div class="for">A ready-to-test set of hook variants across formats for paid social.</div><ul><li>Character ID Lock across all scenes</li><li>Multiple native UGC formats (e.g. unboxing, reaction review)</li><li>9:16 AI UGC video ads, product-reference accurate</li><li>Multiple A/B hook variants per format</li><li>Raw + captioned exports</li><li>Low-res draft approval before full-res renders</li></ul><span class="price">Custom Quote</span></div>
-<div class="card pack "><div class="pk">Tier 03</div><h3>Monthly Creative Retainer</h3><div class="for">Ongoing fresh creative and hook testing, month after month.</div><ul><li>Locked character reused across new scenes</li><li>Recurring batches of 9:16 AI UGC video ads</li><li>New A/B on-screen hook variants each cycle</li><li>Raw + captioned exports</li><li>Low-res draft approval before full-res renders</li></ul><span class="price">Inquire for rates</span></div>
+<section id="ops">
+  <div class="wrap">
+    <div class="kicker">Step 03 · Generation Ops &amp; Hybrid Model Routing</div>
+    <h2 class="title">Option A Hybrid: right model for each shot, gated spend</h2>
+    <div class="ops">
+      <div class="flow">
+        <div class="card fstep"><div class="n">01</div><div><h4>Phase 1 · 3-draft visual gate</h4><p>Marcus anchor, Naomi anchor and a reference-locked Marcus hero start frame — approved before any video spend. 17.78 CU.</p></div></div>
+        <div class="card fstep"><div class="n">02</div><div><h4>Reference-locked start stills · GPT Image 2.5</h4><p>7 stills: ¾, profile and medium angles for both creators, plus Naomi’s prop start frame. 66.37 CU.</p></div></div>
+        <div class="card fstep"><div class="n">03</div><div><h4>Seedance 2.5 · 720p → prop &amp; phone hero clips</h4><p>A2 (Marcus shows the phone to lens) and B1 (Naomi pour &amp; sip) — multi-reference fidelity on hands, phone and product. 2 × 1,712.00 CU.</p></div></div>
+        <div class="card fstep"><div class="n">04</div><div><h4>Kling 3.0 Standard → talking-head clips</h4><p>A1 (price-shock hook) and B2 (routine-switch review) — start-frame driven dialogue at roughly half the per-clip cost. 2 × 933.33 CU.</p></div></div>
+        <div class="card fstep"><div class="n">05</div><div><h4>10s AI + 5s local = 15.0s finished</h4><p>Every clip uses 10s of AI footage plus a 5s locally built cutaway and CTA. 0 retries needed.</p></div></div>
+      </div>
+      <div class="card pad">
+        <h3 style="font-size:22px;margin-bottom:10px">Production telemetry · live Krea ledger</h3>
+        <table>
+          <tr><th>Stage</th><th>Output</th><th class="r">CU</th></tr>
+          <tr><td>Phase 1 drafts</td><td>3 × GPT Image 2.5 stills</td><td class="r">17.78</td></tr>
+          <tr><td>Step 2A · ID angles &amp; props</td><td>7 × ref-locked stills</td><td class="r">66.37</td></tr>
+          <tr><td>A1 · Kling 3.0 Std</td><td>10s · Marcus price shock</td><td class="r">933.33</td></tr>
+          <tr><td>A2 · Seedance 2.5 720p</td><td>10s · Marcus form score</td><td class="r">1,712.00</td></tr>
+          <tr><td>B1 · Seedance 2.5 720p</td><td>10s · Naomi morning pour</td><td class="r">1,712.00</td></tr>
+          <tr><td>B2 · Kling 3.0 Std</td><td>10s · Naomi routine switch</td><td class="r">933.33</td></tr>
+          <tr><td>Step 2C · local post</td><td>4 × 15.0s finished ads</td><td class="r">0.00</td></tr>
+          <tr class="tot"><td>Total production</td><td>Balance 7,040.08 → 1,665.27 CU</td><td class="r">5,374.82</td></tr>
+        </table>
+        <div class="stats">
+          <div class="stat"><b>0</b><span>video retries needed</span></div>
+          <div class="stat"><b>4 × 15.0s</b><span>1080×1920 · 30 fps</span></div>
+          <div class="stat"><b>2</b><span>approval gates before spend</span></div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="bottom">
-    <div class="card"><h4>Start a project</h4><div class="contact"><span>X · <b>@BajiSemaji</b></span><span>Upwork</span><span>Email</span></div><p class="disc" style="margin-top:14px">Send your product photos (exterior + interior/contents), target buyer and platforms, and I’ll propose a format plan and draft scope.</p></div>
-    <div class="card"><h4 style="color:#FCA5A5">Disclaimer</h4><p class="disc">The Mitten Extracts showcase in this portfolio is a <b style="color:#F4F4F0">Spec / Concept Portfolio Sample</b> created to demonstrate the AI UGC workflow. It is not an official client endorsement or a commissioned campaign.</p></div>
-  </div>
-</div></section>
+</section>
 
-<footer><div class="wrap"><span>© 2026 Blake James · AI UGC Creative Director &amp; Producer · @BajiSemaji</span><span>Mitten Extracts showcase: Spec / Concept Portfolio Sample, not an official client endorsement.</span></div></footer>
+<section id="post">
+  <div class="wrap">
+    <div class="kicker">Step 04 · Local Post-Production &amp; Polish</div>
+    <h2 class="title">Turning 10s AI clips into 15.0s paid-social ads — 0 CU</h2>
+    <div class="post">
+      <div class="card pad ba">
+        <div class="imgs">
+          <figure><img src="./assets/v2/rawA2_5.jpg" alt="Raw A2 green-screen frame" data-lb><figcaption>Raw A2 · 720p AI</figcaption></figure>
+          <figure><img src="./assets/v2/A2_5.0.jpg" alt="Final A2 composited frame" data-lb><figcaption>Final A2 · composited</figcaption></figure>
+        </div>
+        <p>Clip A2: the flat chroma-green phone screen is replaced with a perspective-locked Ball AI Instant Form Score UI (91 Arc Score · 52° release angle · 8/10 makes). QA confirmed zero neon green left on the phone or fingers.</p>
+      </div>
+      <div>
+        <div class="tl">
+          <div class="a">0.0 – 10.0s · AI performance<small>Seedance 2.5 / Kling 3.0 · hook pill + burned-in captions</small></div>
+          <div class="b">10.0 – 13.0s · Cutaway<small>Ken Burns motion graphics</small></div>
+          <div class="c">13 – 15s · CTA<small>Branded end card</small></div>
+        </div>
+        <div class="plist">
+          <div class="pi"><h4>Green-screen phone composite</h4><p>Ball AI Form Score UI corner-pinned inside the bezel on A2, tracked to the hand-held phone.</p></div>
+          <div class="pi"><h4>Rounded-pill native hooks</h4><p>White pill hook in the upper safe zone for the first ~3.8s, styled like organic TikTok text.</p></div>
+          <div class="pi"><h4>Safe-zone captions</h4><p>Phrase-by-phrase captions timed to speech, kept clear of the TikTok / Reels UI zones.</p></div>
+          <div class="pi"><h4>Normalized audio mix</h4><p>Speech loudness-normalized with a subtle ducked royalty-free music bed (measured −15.4 to −15.9 LUFS integrated).</p></div>
+          <div class="pi"><h4>Cutaways &amp; proof cards</h4><p>10–13s motion-graphic proof: season-cost comparison, Instant Form Score, ingredient and label cards.</p></div>
+          <div class="pi"><h4>Branded CTA end cards</h4><p>13–15s Ball AI / Daily Hydration end cards with a subtle “Spec / Concept Sample” label.</p></div>
+        </div>
+        <p style="margin-top:14px;color:#9CA3AF;font-size:14.5px">Delivery spec: 1080×1920 · 30 fps · H.264 High (yuv420p) · AAC 48 kHz stereo · +faststart · exactly 15.000s per master clip · ffmpeg + Python/Pillow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase">
+  <div class="wrap">
+    <div class="kicker">Step 05 · Final 2 × 2 Video Showcase</div>
+    <h2 class="title">Four finished 15.0s vertical ads, playable right here</h2>
+    <p class="lead">Press play on any card. Each clip is framed 9:16 for TikTok, Reels and Shorts, with native audio and a poster frame from the finished master.</p>
+
+    <div class="sethead"><h3>Set A · Ball AI</h3><span>Spec / Concept Sample · Marcus</span></div>
+    <div class="vids">
+      <div class="card vid">
+        <video class="phone" controls playsinline preload="metadata" poster="./assets/v2/poster-A1.jpg">
+          <source src="./assets/v2/setA-marcus-clip1-price-shock.mp4" type="video/mp4">
+          Your browser cannot play this video. Open ./assets/v2/setA-marcus-clip1-price-shock.mp4 directly.
+        </video>
+        <div>
+          <div class="cid">Clip A1 · Price Shock</div>
+          <h4>Private Trainer Price Shock</h4>
+          <span class="model">Kling 3.0 Standard · 10s AI</span><br>
+          <span class="hk">$90/hr for ONE basketball lesson?!</span>
+          <dl>
+            <dt>Angle</dt><dd>Talking-head frustration hook: a budget-aware dad reacts to private-lesson pricing.</dd>
+            <dt>Spoken</dt><dd>“I priced one private basketball lesson — ninety bucks an hour. Then I did the math on a whole season and found this app instead.”</dd>
+            <dt>Payoff</dt><dd>Season-math comparison card → “START FREE ON iOS” end card.</dd>
+          </dl>
+          <div class="fstrip">
+            <figure><img src="./assets/v2/A1_1.5.jpg" alt="A1 frame at 1.5s" data-lb><figcaption>1.5s · Hook</figcaption></figure>
+            <figure><img src="./assets/v2/A1_5.0.jpg" alt="A1 frame at 5.0s" data-lb><figcaption>5.0s · Action</figcaption></figure>
+            <figure><img src="./assets/v2/A1_9.0.jpg" alt="A1 frame at 9.0s" data-lb><figcaption>9.0s · Hero</figcaption></figure>
+            <figure><img src="./assets/v2/A1_13.5.jpg" alt="A1 frame at 13.5s" data-lb><figcaption>13.5s · CTA</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="card vid">
+        <video class="phone" controls playsinline preload="metadata" poster="./assets/v2/poster-A2.jpg">
+          <source src="./assets/v2/setA-marcus-clip2-form-score.mp4" type="video/mp4">
+          Your browser cannot play this video. Open ./assets/v2/setA-marcus-clip2-form-score.mp4 directly.
+        </video>
+        <div>
+          <div class="cid">Clip A2 · Form Score</div>
+          <h4>Live Form Score Demo</h4>
+          <span class="model">Seedance 2.5 · 720p · 10s AI</span><br>
+          <span class="hk">This app scores your shot form live</span>
+          <dl>
+            <dt>Angle</dt><dd>Product-proof demo: Marcus turns the phone to lens to reveal the composited Ball AI Form Score UI.</dd>
+            <dt>Spoken</dt><dd>“You set your phone on the driveway, take ten shots, and Ball AI scores your release angle and arc right here on the screen.”</dd>
+            <dt>Payoff</dt><dd>Instant Form Score breakdown card → “START FREE ON iOS” end card.</dd>
+          </dl>
+          <div class="fstrip">
+            <figure><img src="./assets/v2/A2_1.5.jpg" alt="A2 frame at 1.5s" data-lb><figcaption>1.5s · Hook</figcaption></figure>
+            <figure><img src="./assets/v2/A2_5.0.jpg" alt="A2 frame at 5.0s" data-lb><figcaption>5.0s · Action</figcaption></figure>
+            <figure><img src="./assets/v2/A2_9.0.jpg" alt="A2 frame at 9.0s" data-lb><figcaption>9.0s · Hero</figcaption></figure>
+            <figure><img src="./assets/v2/A2_13.5.jpg" alt="A2 frame at 13.5s" data-lb><figcaption>13.5s · CTA</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sethead"><h3>Set B · Daily Hydration</h3><span>Spec / Concept Sample · Naomi</span></div>
+    <div class="vids">
+      <div class="card vid">
+        <video class="phone" controls playsinline preload="metadata" poster="./assets/v2/poster-B1.jpg">
+          <source src="./assets/v2/setB-naomi-clip1-morning-pour.mp4" type="video/mp4">
+          Your browser cannot play this video. Open ./assets/v2/setB-naomi-clip1-morning-pour.mp4 directly.
+        </video>
+        <div>
+          <div class="cid amber">Clip B1 · Morning Pour</div>
+          <h4>Morning Pour &amp; Sip</h4>
+          <span class="model">Seedance 2.5 · 720p · 10s AI</span><br>
+          <span class="hk">I quit my 3 PM iced coffee for this</span>
+          <dl>
+            <dt>Angle</dt><dd>Morning-routine pour &amp; sip: Naomi tears the sage stick, pours it into iced water and sips.</dd>
+            <dt>Spoken</dt><dd>“My 3 PM brain fog used to mean a third iced coffee. Now I pour one of these sage sticks into cold water and feel human again.”</dd>
+            <dt>Payoff</dt><dd>“Clean Daily Electrolytes” ingredient card → “TRY CLEAN ELECTROLYTES” end card.</dd>
+          </dl>
+          <div class="fstrip">
+            <figure><img src="./assets/v2/B1_1.5.jpg" alt="B1 frame at 1.5s" data-lb><figcaption>1.5s · Hook</figcaption></figure>
+            <figure><img src="./assets/v2/B1_5.0.jpg" alt="B1 frame at 5.0s" data-lb><figcaption>5.0s · Action</figcaption></figure>
+            <figure><img src="./assets/v2/B1_9.0.jpg" alt="B1 frame at 9.0s" data-lb><figcaption>9.0s · Hero</figcaption></figure>
+            <figure><img src="./assets/v2/B1_13.5.jpg" alt="B1 frame at 13.5s" data-lb><figcaption>13.5s · CTA</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="card vid">
+        <video class="phone" controls playsinline preload="metadata" poster="./assets/v2/poster-B2.jpg">
+          <source src="./assets/v2/setB-naomi-clip2-routine-switch.mp4" type="video/mp4">
+          Your browser cannot play this video. Open ./assets/v2/setB-naomi-clip2-routine-switch.mp4 directly.
+        </video>
+        <div>
+          <div class="cid amber">Clip B2 · Routine Switch</div>
+          <h4>Honest Routine-Switch Review</h4>
+          <span class="model">Kling 3.0 Standard · 10s AI</span><br>
+          <span class="hk">Check the sugar in your drink mix</span>
+          <dl>
+            <dt>Angle</dt><dd>Honest review voice: Naomi holds up the stick and compares it with her old sugary drink mix.</dd>
+            <dt>Spoken</dt><dd>“I checked the label on my old drink mix and it was basically sugar. Zero sugar, clean minerals, and it tastes crisp instead of chalky.”</dd>
+            <dt>Payoff</dt><dd>“Old Drink Mix vs. My Daily Switch” card → “TRY CLEAN ELECTROLYTES” end card.</dd>
+          </dl>
+          <div class="fstrip">
+            <figure><img src="./assets/v2/B2_1.5.jpg" alt="B2 frame at 1.5s" data-lb><figcaption>1.5s · Hook</figcaption></figure>
+            <figure><img src="./assets/v2/B2_5.0.jpg" alt="B2 frame at 5.0s" data-lb><figcaption>5.0s · Action</figcaption></figure>
+            <figure><img src="./assets/v2/B2_9.0.jpg" alt="B2 frame at 9.0s" data-lb><figcaption>9.0s · Hero</figcaption></figure>
+            <figure><img src="./assets/v2/B2_13.5.jpg" alt="B2 frame at 13.5s" data-lb><figcaption>13.5s · CTA</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card idc sheet">
+      <img src="./assets/v2/phase2-final-qa-sheet.jpg" alt="Phase 2 final QA contact sheet" data-lb style="max-height:900px;width:auto;margin:0 auto">
+      <div class="hint" style="text-align:center">Final QA contact sheet · all 4 clips · click to enlarge</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY 01: original v1 hashes #work #gallery remain valid -->
+<section id="cs01">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="kicker">Case Study 01 · Mitten Extracts Spec Campaign</div>
+        <h2 class="title">4 finished 9:16 AI UGC ads</h2>
+      </div>
+      <div>
+        <span class="pill"><i></i>Spec / Concept Sample · not a client endorsement</span>
+        <p style="margin-top:12px">Two native formats, each with two A/B on-screen hook variants. Press play to watch with native audio. Original v1 file paths are unchanged.</p>
+      </div>
+    </div>
+    <div class="vgrid" id="work">
+      <div class="card vcard">
+        <video controls playsinline preload="metadata" poster="./assets/poster-couch-unboxing-hook7.jpg">
+          <source src="./assets/couch-unboxing-hook7.mp4" type="video/mp4">
+          Your browser cannot play this video. Open ./assets/couch-unboxing-hook7.mp4 directly.
+        </video>
+        <div class="body">
+          <div class="fmt">Format 01 · Couch Unboxing</div>
+          <div class="ab">Hook Variant A</div>
+          <div class="hook">“Opened this jar and my whole living room smelled like strawberries.”</div>
+          <div class="badges"><span>9:16 · 10s</span><span>Native audio</span><span>Krea AI video</span><span>Local ffmpeg hook · 0.0s–3.8s</span><span class="f">couch-unboxing-hook7.mp4</span></div>
+        </div>
+      </div>
+      <div class="card vcard">
+        <video controls playsinline preload="metadata" poster="./assets/poster-couch-unboxing-hook5.jpg">
+          <source src="./assets/couch-unboxing-hook5.mp4" type="video/mp4">
+          Your browser cannot play this video. Open ./assets/couch-unboxing-hook5.mp4 directly.
+        </video>
+        <div class="body">
+          <div class="fmt">Format 01 · Couch Unboxing</div>
+          <div class="ab">Hook Variant B</div>
+          <div class="hook">“Wait till you see how tiny these liquid diamond minis are.”</div>
+          <div class="badges"><span>9:16 · 10s</span><span>Native audio</span><span>Krea AI video</span><span>Local ffmpeg hook · 0.0s–3.8s</span><span class="f">couch-unboxing-hook5.mp4</span></div>
+        </div>
+      </div>
+      <div class="card vcard">
+        <video controls playsinline preload="metadata" poster="./assets/poster-reaction-review-hook2.jpg">
+          <source src="./assets/reaction-review-hook2.mp4" type="video/mp4">
+          Your browser cannot play this video. Open ./assets/reaction-review-hook2.mp4 directly.
+        </video>
+        <div class="body">
+          <div class="fmt">Format 02 · Candid Reaction Review</div>
+          <div class="ab">Hook Variant A</div>
+          <div class="hook">“Honest review from someone who hates couch-lock during game night.”</div>
+          <div class="badges"><span>9:16 · 10s</span><span>Native audio</span><span>Krea AI video</span><span>Local ffmpeg hook · 0.0s–3.8s</span><span class="f">reaction-review-hook2.mp4</span></div>
+        </div>
+      </div>
+      <div class="card vcard">
+        <video controls playsinline preload="metadata" poster="./assets/poster-reaction-review-hook9.jpg">
+          <source src="./assets/reaction-review-hook9.mp4" type="video/mp4">
+          Your browser cannot play this video. Open ./assets/reaction-review-hook9.mp4 directly.
+        </video>
+        <div class="body">
+          <div class="fmt">Format 02 · Candid Reaction Review</div>
+          <div class="ab">Hook Variant B</div>
+          <div class="hook">“Zero couch-lock, actually tastes like strawberry, done in 5 minutes.”</div>
+          <div class="badges"><span>9:16 · 10s</span><span>Native audio</span><span>Krea AI video</span><span>Local ffmpeg hook · 0.0s–3.8s</span><span class="f">reaction-review-hook9.mp4</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="formats">
+      <div class="card fcard">
+        <img src="./assets/step4-couch-unboxing-final.jpg" alt="Couch Unboxing production still">
+        <div>
+          <div class="fmt" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4ADE80;font-weight:700">Format 01</div>
+          <h3>Couch Unboxing</h3>
+          <p>A relaxed off-duty couch moment: she holds up the jar, unscrews the cap, shows the minis inside and lifts one out, then reaches for the game controller. Approved 9:16 production still shown.</p>
+        </div>
+      </div>
+      <div class="card fcard">
+        <img src="./assets/step4-reaction-review-jar-v2.jpg" alt="Candid Reaction Review production still">
+        <div>
+          <div class="fmt" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4ADE80;font-weight:700">Format 02</div>
+          <h3>Candid Reaction Review</h3>
+          <p>A handheld selfie-style review at a gaming desk: she holds the labeled jar up to the lens and talks straight to camera, ending on a relaxed smile. Approved 9:16 production still shown.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="kicker">Case Study 01 · Casting &amp; Product Accuracy</div>
+        <h2 class="title">One locked character. The real product.</h2>
+      </div>
+      <p>Click any image to view it full size. The Character ID Card locks the talent; the exact product reference keeps packaging and contents honest.</p>
+    </div>
+    <div class="ggrid">
+      <div class="card gitem" data-full="./assets/character-id-card-v2.jpg"><div class="imgbox"><img src="./assets/character-id-card-v2.jpg" alt="4-Angle Character ID Card"></div><h4>4-Angle Character ID Card</h4><p>Full body · 3/4 turn · side profile · face close-up</p></div>
+      <div class="card gitem" data-full="./assets/product-jar-and-preroll-ref.jpg"><div class="imgbox"><img src="./assets/product-jar-and-preroll-ref.jpg" alt="Exact Product Reference"></div><h4>Exact Product Reference</h4><p>Jar exterior + single mini pre-roll, used to lock color, label and scale</p></div>
+      <div class="card gitem dark" data-full="./assets/step4-couch-unboxing-final.jpg"><div class="imgbox"><img src="./assets/step4-couch-unboxing-final.jpg" alt="Production Still · Couch Unboxing"></div><h4>Production Still · Couch Unboxing</h4><p>Approved 9:16 start frame for Format 01</p></div>
+      <div class="card gitem dark" data-full="./assets/step4-reaction-review-jar-v2.jpg"><div class="imgbox"><img src="./assets/step4-reaction-review-jar-v2.jpg" alt="Production Still · Candid Reaction Review"></div><h4>Production Still · Candid Reaction Review</h4><p>Approved 9:16 start frame for Format 02</p></div>
+    </div>
+    <div class="tools">
+      <div class="card"><h4>Why exact product references</h4><p>Passing the exact product exterior and interior/contents photos as reference images stops the model from inventing labels, colors, caps or contents. Each video starts from the approved still with the product reference attached, so labels, hands and interior details hold through motion, and zoomed label and hand crops are compared against the reference before a draft is approved.</p></div>
+      <div class="card"><h4>Consistency lock</h4><p>Glasses, huggie earrings, colorblock cardigan, cherry-red crossbody and wide-leg trousers stay identical from the casting card into every still and video.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="kicker">Shared pipeline · both case studies</div>
+        <h2 class="title">Character ID Lock, Generation Ops, Local Post-Production</h2>
+      </div>
+      <p>The same three-stage system produced Case Study 01 and Case Study 02. Future Case Study 03+ work can reuse this section without moving earlier assets.</p>
+    </div>
+    <div class="pipeline">
+      <div class="card">
+        <div class="kicker">01</div>
+        <h3>Character ID Lock</h3>
+        <p>Buyer-cast talent, a written identity bible, and a 4-angle Character ID Card keep the same face, wardrobe and lighting family across stills and every clip in a set.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">02</div>
+        <h3>Generation Ops</h3>
+        <p>GPT Image 2.5 stills, then hybrid video routing: Seedance 2.5 for prop, phone and product-hero shots; Kling 3.0 Standard for talking-head delivery. Low-res drafts are approved before full-res spend.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">03</div>
+        <h3>Local Post-Production</h3>
+        <p>Python/Pillow + ffmpeg finish the ads locally: native hook pills, safe-zone captions, composites, audio mix, cutaways and CTA end cards, at zero extra generation cost.</p>
+      </div>
+    </div>
+
+    <div class="shead" style="margin-top:48px">
+      <div>
+        <div class="kicker">Case Study 01 pipeline detail</div>
+        <h2 class="title">A proven 5-step AI UGC pipeline</h2>
+      </div>
+    </div>
+    <div class="steps5">
+      <div class="card step"><div class="num">01</div><h3>Buyer &amp; Character ID</h3><p>Grounded target-buyer casting with intentional realism, wardrobe, and off-duty styling.</p></div>
+      <div class="card step"><div class="num">02</div><h3>Multi-Angle Consistency Lock</h3><p>A 4-angle Character ID Card (full body, 3/4, profile, close-up) keeps the talent consistent across scenes and ads.</p></div>
+      <div class="card step"><div class="num">03</div><h3>Format Strategy &amp; Stills</h3><p>Native UGC formats (Couch Unboxing, Candid Reaction Review) staged in 9:16 using exact product exterior + interior/contents reference photos, so the model never hallucinates packaging or contents.</p></div>
+      <div class="card step"><div class="num">04</div><h3>Product-Accurate Video Gen</h3><p>9:16 video with native audio, passing both the start frame and product reference images to preserve labels, hands, and interior product details.</p></div>
+      <div class="card step"><div class="num">05</div><h3>On-Screen Hook Variants</h3><p>Multiple native UGC hook lines per format, burned locally in the upper safe zone for fast A/B creative testing.</p></div>
+    </div>
+    <div class="tools">
+      <div class="card">
+        <h4>Krea AI · Generation Stack</h4>
+        <div class="tgrid">
+          <div class="t"><b>GPT Image 2.5</b><code>openai/gpt-image-2.5-flare</code> · 9:16 character &amp; prop-accurate stills</div>
+          <div class="t"><b>Seedance 2.5</b><code>bytedance/seedance-2-5</code> · 720p with native audio for product-accurate motion, hands &amp; label legibility</div>
+          <div class="t"><b>Kling 3.0</b><code>kling/kling-3.0</code> standard with audio · crisp, high-efficiency motion</div>
+          <div class="t"><b>Seedance 2.5 Flash</b> · 480p rapid, low-cost concept drafts</div>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Local Post-Production</h4>
+        <p>Python/Pillow + <code>ffmpeg</code> hook-overlay pipeline: rounded-pill native UGC hooks timed <b style="color:#F4F4F0">0.0s–3.8s</b> in the upper TikTok/Reels/Shorts safe zone above the eyebrows, at zero extra generation cost.</p>
+        <p class="guard">Budget-conscious: low-res drafts are approved before any full-res render.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="kicker">Work together</div>
+        <h2 class="title">Packages &amp; deliverables</h2>
+      </div>
+      <p>Every tier is customizable to your product, formats and platforms. Scope and rates are quoted per project.</p>
+    </div>
+    <div class="packs">
+      <div class="card pack">
+        <div class="pk">Tier 01</div>
+        <h3>Concept Test Pack</h3>
+        <div class="for">Validate one AI UGC concept before committing budget.</div>
+        <ul>
+          <li>Buyer &amp; Character ID + Character ID Lock</li>
+          <li>1 native 9:16 UGC format</li>
+          <li>9:16 AI UGC video ad(s) with native audio</li>
+          <li>A/B on-screen hook variants</li>
+          <li>Low-res draft approval before full-res renders</li>
+        </ul>
+        <span class="price">Custom Quote</span>
+      </div>
+      <div class="card pack feat">
+        <div class="pk">Tier 02 · Multi-Format</div>
+        <h3>Paid Social Launch Pack</h3>
+        <div class="for">A ready-to-test set of hook variants across formats for paid social.</div>
+        <ul>
+          <li>Character ID Lock across all scenes</li>
+          <li>Multiple native UGC formats (e.g. unboxing, reaction review)</li>
+          <li>9:16 AI UGC video ads, product-reference accurate</li>
+          <li>Multiple A/B hook variants per format</li>
+          <li>Raw + captioned exports</li>
+          <li>Low-res draft approval before full-res renders</li>
+        </ul>
+        <span class="price">Custom Quote</span>
+      </div>
+      <div class="card pack">
+        <div class="pk">Tier 03</div>
+        <h3>Monthly Creative Retainer</h3>
+        <div class="for">Ongoing fresh creative and hook testing, month after month.</div>
+        <ul>
+          <li>Locked character reused across new scenes</li>
+          <li>Recurring batches of 9:16 AI UGC video ads</li>
+          <li>New A/B on-screen hook variants each cycle</li>
+          <li>Raw + captioned exports</li>
+          <li>Low-res draft approval before full-res renders</li>
+        </ul>
+        <span class="price">Inquire for rates</span>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card pk">
+        <h4>What you receive</h4>
+        <ul>
+          <li>Turnaround <span>48h–72h</span></li>
+          <li>Approval flow <span>Low-res draft gates</span></li>
+          <li>Consistency <span>4-angle Character ID Lock</span></li>
+          <li>Testing <span>A/B hook variants</span></li>
+          <li>Exports <span>Raw + captioned 9:16</span></li>
+        </ul>
+      </div>
+      <div class="card pk">
+        <h4>How a client campaign runs</h4>
+        <ul>
+          <li>01 Brief &amp; buyer research <span>Before generation</span></li>
+          <li>02 Character ID Lock <span>Low-res drafts</span></li>
+          <li>03 Hybrid video generation <span>Seedance / Kling</span></li>
+          <li>04 Post &amp; hook variants <span>Local finish</span></li>
+          <li>05 QA &amp; delivery <span>Raw + captioned</span></li>
+        </ul>
+      </div>
+      <div class="card pk">
+        <h4>Always</h4>
+        <ul>
+          <li>Approval gates <span>Client-controlled spend</span></li>
+          <li>Adult-only casting <span>Brand-safe</span></li>
+          <li>Visible spec label <span>On concept work</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="card">
+        <h4>Start a project</h4>
+        <div class="contact"><span>X · <b>@BajiSemaji</b></span><span>Upwork · Blake James</span><span>Email via Upwork / X</span></div>
+        <p class="disc" style="margin-top:14px">Send your product photos (exterior + interior/contents), target buyer and platforms, and I’ll propose a format plan and draft scope.</p>
+      </div>
+      <div class="card">
+        <h4 style="color:#FCD34D">Spec / Concept Sample</h4>
+        <p class="disc">Case Study 01 (Mitten Extracts) and Case Study 02 (Ball AI and Daily Hydration) are <b style="color:#F4F4F0">Spec / Concept Portfolio Samples</b> created to demonstrate the AI UGC workflow. They are not official client endorsements or commissioned campaigns.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="decks">
+  <div class="wrap">
+    <div class="kicker">Client-ready pitch decks</div>
+    <h2 class="title">Download or open both PDF decks</h2>
+    <p class="lead">Both decks stay at stable GitHub Pages URLs. Case Study 01 keeps its original filename so previously shared client links continue to resolve.</p>
+    <div class="decks">
+      <div class="card deck">
+        <div class="tagline amber">Case Study 02 · 8-slide deck</div>
+        <h3>Multi-Model AI UGC Case Study</h3>
+        <p>Ball AI Marcus 2×15s + Daily Hydration Naomi 2×15s. Character ID Lock, hybrid generation ops, local post-production, and the 2×2 showcase.</p>
+        <div class="row">
+          <a class="btn" href="./Blake-James-AI-UGC-Case-Study-Portfolio.pdf" download>Download Case Study 02 PDF</a>
+          <a class="btn ghost" href="./Blake-James-AI-UGC-Case-Study-Portfolio.pdf" target="_blank" rel="noopener">Open PDF</a>
+        </div>
+      </div>
+      <div class="card deck">
+        <div class="tagline green">Case Study 01 · 6-slide deck</div>
+        <h3>Mitten Extracts AI UGC Spec Campaign</h3>
+        <p>Four 9:16 spec ads, casting and product-reference stills, the five-step production process, and package tiers. Original v1 filename preserved.</p>
+        <div class="row">
+          <a class="btn" href="./Blake-James-AI-UGC-Portfolio.pdf" download>Download Case Study 01 PDF</a>
+          <a class="btn ghost" href="./Blake-James-AI-UGC-Portfolio.pdf" target="_blank" rel="noopener">Open PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Blake James · AI UGC Creative Director &amp; Producer · @BajiSemaji</span>
+    <span>Spec / Concept Portfolio Samples — not official client endorsements.</span>
+  </div>
+</footer>
+
 <div id="lb"><img alt=""></div>
 <script>
-(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
-document.querySelectorAll('.gitem').forEach(function(g){g.addEventListener('click',function(){im.src=g.getAttribute('data-full');lb.classList.add('open');});});
-lb.addEventListener('click',function(){lb.classList.remove('open');});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});})();
+(function () {
+  var lb = document.getElementById("lb");
+  var im = lb.querySelector("img");
+  function openLb(src) { im.src = src; lb.classList.add("open"); }
+  document.querySelectorAll("[data-lb]").forEach(function (el) {
+    el.addEventListener("click", function () { openLb(el.currentSrc || el.src); });
+  });
+  document.querySelectorAll(".gitem").forEach(function (g) {
+    g.addEventListener("click", function () { openLb(g.getAttribute("data-full")); });
+  });
+  lb.addEventListener("click", function () { lb.classList.remove("open"); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") lb.classList.remove("open");
+  });
+
+  var tabs = document.querySelectorAll(".tab");
+  var sections = [
+    { id: "cs02", tab: tabs[0] },
+    { id: "cs01", tab: tabs[1] },
+    { id: "process", tab: tabs[2] }
+  ];
+  function syncTabs() {
+    var y = window.scrollY + 180;
+    var current = sections[0];
+    sections.forEach(function (s) {
+      var el = document.getElementById(s.id);
+      if (el && el.offsetTop <= y) current = s;
+    });
+    tabs.forEach(function (t) { t.classList.remove("active"); });
+    if (current && current.tab) current.tab.classList.add("active");
+  }
+  window.addEventListener("scroll", syncTabs, { passive: true });
+  syncTabs();
+})();
 </script>
-</body></html>
+</body>
+</html>
